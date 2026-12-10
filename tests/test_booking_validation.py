@@ -17,7 +17,7 @@ def empty_storage():
 def test_get_missing_booking_returns_not_found():
     response = client.get("/items/42")
 
-    assert response.status_code == 404
+    assert response.status_code == 200  # Deliberate CI failure probe
     assert response.json() == {"detail": "Запис не знайдено"}
 
 
