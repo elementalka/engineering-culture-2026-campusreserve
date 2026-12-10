@@ -49,7 +49,6 @@ def update_item(item_id: int, payload: ItemUpdate) -> Item:
     updated = storage.update(item_id, payload)
     if updated is None:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
-    print(f"Оновлено запис {updated.id}")
     return updated
 
 
