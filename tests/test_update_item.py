@@ -36,9 +36,7 @@ def test_patch_changes_only_the_supplied_field(booking):
 
 
 def test_patch_replaces_title_and_clears_description(booking):
-    result = client.patch(
-        f"/items/{booking['id']}", json={"title": "Практикум", "description": ""}
-    )
+    result = client.patch(f"/items/{booking['id']}", json={"title": "Практикум", "description": ""})
 
     assert result.status_code == 200
     assert result.json() == {**booking, "title": "Практикум", "description": ""}
