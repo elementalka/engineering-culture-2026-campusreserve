@@ -2,8 +2,9 @@
 
 from datetime import datetime
 from enum import Enum
+from typing import Annotated, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, with_config
 
 
 class ItemStatus(str, Enum):
@@ -16,6 +17,15 @@ class ItemCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     description: str = ""
     status: ItemStatus = ItemStatus.new
+
+
+@with_config(ConfigDict(extra="forbid"))
+class ItemUpdate(TypedDict, total=False):
+    """Лише передані поля. Значення null не є пропуском поля."""
+
+    title: Annotated[str, Field(min_length=1, max_length=200)]
+    description: str
+    status: ItemStatus
 
 
 class Item(ItemCreate):
