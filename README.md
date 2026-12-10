@@ -1,5 +1,7 @@
 # CampusReserve
 
+[![CI](https://github.com/elementalka/engineering-culture-2026-campusreserve/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/elementalka/engineering-culture-2026-campusreserve/actions/workflows/ci.yml)
+
 CampusReserve — навчальний API для обліку заявок на бронювання аудиторій. Диспетчер створює запис із назвою, описом і статусом, переглядає список та відкриває окрему заявку за її ID. Для перевірок використовуйте вигадані назви й описи. Записи зберігаються в пам’яті одного процесу й очищаються при перезапуску.
 
 ## Вимоги
