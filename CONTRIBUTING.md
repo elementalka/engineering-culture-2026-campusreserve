@@ -2,11 +2,11 @@
 
 ## Гілки
 
-Зміни до `main` потрапляють лише через pull request. Кожна задача має окрему гілку від актуального `main`: `feat/update-booking-request`, `fix/invalid-status`, `docs/project-passport`, `chore/pr-template`. Після злиття видаляємо гілку.
+Зміни до `main` потрапляють лише через pull request. Кожна задача має окрему гілку від актуального `main`: `feat/update-booking-request`, `fix/invalid-status`, `docs/project-passport`, `chore/pr-template` або `refactor/pricing-rules`. Після злиття видаляємо гілку.
 
 ## Коміти
 
-Використовуємо Conventional Commits: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `revert`. Приклад: `feat: support partial booking request updates`. Один коміт містить одну зміну, яку можна перевірити й відкотити окремо. У повідомленнях і описах пояснюємо мету зміни.
+Використовуємо Conventional Commits: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `revert`, `style` (тільки форматування). Приклад: `feat: support partial booking request updates`. Один коміт містить одну зміну, яку можна перевірити й відкотити окремо. У повідомленнях і описах пояснюємо мету зміни.
 
 ## Pull request
 
