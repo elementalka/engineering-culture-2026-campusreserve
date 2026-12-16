@@ -38,7 +38,7 @@ jobs:
         run: make build IMAGE="$IMAGE" TAG="$GITHUB_REF_NAME"
 
       - name: Опублікувати образ
-        run: docker push "$IMAGE:$GITHUB_REF_NAME"
+        run: docker push --platform linux/amd64 "$IMAGE:$GITHUB_REF_NAME"
 
       - name: Створити GitHub Release
         env:
