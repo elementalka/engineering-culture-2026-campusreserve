@@ -76,7 +76,7 @@ jobs:
           docker run -d --name campusreserve-ci -p 127.0.0.1:8000:8000 -e APP_ENV=local starter-service:dev
           trap 'docker logs campusreserve-ci; docker rm -f campusreserve-ci >/dev/null' EXIT
           test "$(docker exec campusreserve-ci id -u)" = 1000
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --max-time 3 --retry-delay 1 http://127.0.0.1:8000/health
 
       - name: Зберегти звіт покриття
         uses: actions/upload-artifact@v7
