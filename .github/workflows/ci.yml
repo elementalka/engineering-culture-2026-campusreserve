@@ -6,7 +6,7 @@
 # командою, а не здогадками.
 #
 # Обов'язковими в required status checks стоять lint і test. Job build злиття не
-# блокує: він збирає звіт покриття, а на ЛР6 туди ж приїде складання образу.
+# блокує: він збирає звіт покриття, і складає контейнерний образ.
 
 name: CI
 
@@ -67,6 +67,16 @@ jobs:
         env:
           PYTEST_ADDOPTS: "--cov=app --cov=legacy --cov-report=html"
         run: make test
+
+      - name: Зібрати контейнерний образ
+        run: make build
+
+      - name: Перевірити запуск контейнера
+        run: |
+          docker run -d --name campusreserve-ci -p 127.0.0.1:8000:8000 -e APP_ENV=local starter-service:dev
+          trap 'docker logs campusreserve-ci; docker rm -f campusreserve-ci >/dev/null' EXIT
+          test "$(docker exec campusreserve-ci id -u)" = 1000
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
 
       - name: Зберегти звіт покриття
         uses: actions/upload-artifact@v7

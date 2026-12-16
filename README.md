@@ -53,6 +53,16 @@ curl -isS -X DELETE http://127.0.0.1:8000/items/1
 
 Успішний DELETE повертає 204 без тіла. Повторний DELETE і GET видаленої заявки повертають 404.
 
+## Запуск з релізу
+
+Для Docker використовуйте стабільний тег:
+
+```bash
+docker run --rm -p 8000:8000 ghcr.io/elementalka/engineering-culture-2026-campusreserve:v0.1.0
+```
+
+Перевірте `curl -fsS http://127.0.0.1:8000/health`. Відповідь містить статус `ok` і версію.
+
 ## Тести й лінтер
 
 ```bash
