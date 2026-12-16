@@ -6,7 +6,7 @@
 
 ## Коміти
 
-Використовуємо Conventional Commits: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `revert`, `style` (тільки форматування). Приклад: `feat: support partial booking request updates`. Один коміт містить одну зміну, яку можна перевірити й відкотити окремо. У повідомленнях і описах пояснюємо мету зміни.
+Використовуємо Conventional Commits: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `revert`, `style` (тільки форматування), `build` (збірка та залежності). Приклад: `feat: support partial booking request updates`. Один коміт містить одну зміну, яку можна перевірити й відкотити окремо. У повідомленнях і описах пояснюємо мету зміни.
 
 ## Pull request
 
