@@ -1,0 +1,36 @@
+# Runbook CampusReserve
+
+## Як запустити
+
+Для розробки у корені репозиторію:
+
+```bash
+APP_ENV=local make run
+```
+
+Для запуску стабільного релізу:
+
+```bash
+docker run -d --name campusreserve -p 127.0.0.1:8000:8000 ghcr.io/elementalka/engineering-culture-2026-campusreserve:v0.1.0
+```
+
+## Як перевірити, що сервіс живий
+
+```bash
+curl -fsS http://127.0.0.1:8000/health
+```
+
+Очікуйте `status: ok` і версію того образу, який запустили.
+
+## Де логи
+
+Сервіс пише у стандартний потік. Для Docker:
+
+```bash
+docker logs --tail 50 campusreserve
+```
+
+## Як відкотити реліз
+
+Дивіться [перевірені команди відкату](rollback.md). Після заміни контейнера
+переконайтеся, що `/health` показує очікувану версію.
