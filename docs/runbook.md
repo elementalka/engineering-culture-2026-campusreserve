@@ -24,7 +24,16 @@ curl -fsS http://127.0.0.1:8000/health
 
 ## Де логи
 
-Сервіс пише у стандартний потік. Для Docker:
+Сервіс пише JSON у стандартний потік. Для діагностики фільтруйте
+`event=request`, групуйте за `status` та звіряйте `request_id` із
+заголовком `X-Request-ID`. Поточні лічильники й доступність:
+
+```bash
+curl -fsS http://127.0.0.1:8000/metrics
+python tools/healthcheck.py http://127.0.0.1:8000
+```
+
+Для Docker:
 
 ```bash
 docker logs --tail 50 campusreserve

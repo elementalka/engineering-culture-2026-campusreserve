@@ -10,6 +10,8 @@ from dataclasses import dataclass
 
 from dotenv import load_dotenv
 
+from app.observability import event
+
 load_dotenv()
 
 
@@ -44,6 +46,7 @@ class Settings:
                 "Змінна оточення APP_ENV не задана. Сервіс не стартує без неї: "
                 "задайте APP_ENV в оточенні контейнера, наприклад APP_ENV=local."
             )
+        event("service.start", app_env=self.app_env)
         yield
 
 
