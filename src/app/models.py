@@ -13,9 +13,12 @@ class ItemStatus(str, Enum):
     done = "done"
 
 
+Description = Annotated[str, Field(max_length=1000)]
+
+
 class ItemCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    description: str = ""
+    description: Description = ""
     status: ItemStatus = ItemStatus.new
 
 
@@ -24,7 +27,7 @@ class ItemUpdate(TypedDict, total=False):
     """Лише передані поля. Значення null не є пропуском поля."""
 
     title: Annotated[str, Field(min_length=1, max_length=200)]
-    description: str
+    description: Description
     status: ItemStatus
 
 
