@@ -43,3 +43,18 @@ docker logs --tail 50 campusreserve
 
 Дивіться [перевірені команди відкату](rollback.md). Після заміни контейнера
 переконайтеся, що `/health` показує очікувану версію.
+
+## 500 після зміни вікна
+
+Якщо список заявок повертає 500, звірте `errors_total` і
+`request_id` у логах. Для контейнера:
+
+```bash
+curl -fsS http://127.0.0.1:8000/metrics
+docker logs --since 10m campusreserve
+python tools/healthcheck.py http://127.0.0.1:8000
+```
+
+За потреби використайте [відкат](rollback.md), після чого пересвідчіться,
+що GET /items та /health відповідають. Причина і контрольні показники
+описані в [постмортемі](postmortems/2026-12-20-archive-window.md).
