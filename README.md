@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/elementalka/engineering-culture-2026-campusreserve/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/elementalka/engineering-culture-2026-campusreserve/actions/workflows/ci.yml)
 
+## Призначення
+
 CampusReserve — навчальний API для обліку заявок на бронювання аудиторій. Диспетчер створює запис із назвою, описом і статусом, переглядає список та відкриває окрему заявку за її ID. Для перевірок використовуйте вигадані назви й описи. Записи зберігаються в пам’яті одного процесу й очищаються при перезапуску.
 
 ## Вимоги
@@ -63,14 +65,14 @@ docker run --rm -p 8000:8000 ghcr.io/elementalka/engineering-culture-2026-campus
 
 Перевірте `curl -fsS http://127.0.0.1:8000/health`. Відповідь містить статус `ok` і версію.
 
-## Тести й лінтер
+## Тести
 
 ```bash
 make test
 make lint
 ```
 
-## Змінні оточення
+## Конфігурація
 
 Для локальних налаштувань скопіюйте `cp .env.example .env` і заповніть лише потрібні ключі. Порожній ключ використовує стандартне значення, якщо воно задане. Для `APP_ENV` вкажіть непорожнє значення, наприклад `local`. Файл `.env` ігнорується Git.
 
@@ -84,3 +86,9 @@ make lint
 | `APP_RELOAD` | Перезапуск після зміни коду | 0. Команда `make run` встановлює 1 |
 
 [Робоча угода](CONTRIBUTING.md) описує перевірки перед злиттям.
+
+## Документація
+
+- [Документи в репозиторії](docs/)
+- [Сайт документації](https://elementalka.github.io/engineering-culture-2026-campusreserve/)
+- [Runbook](docs/runbook.md)
