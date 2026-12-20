@@ -23,6 +23,7 @@ def _env(name: str, default: str) -> str:
 class Settings:
     app_name: str
     app_env: str
+    internal_api_key: str
     host: str
     port: int
     log_level: str
@@ -50,6 +51,7 @@ def load_settings() -> Settings:
     return Settings(
         app_name=_env("APP_NAME", "Starter Service"),
         app_env=_env("APP_ENV", ""),
+        internal_api_key=_env("INTERNAL_API_KEY", ""),
         host=_env("APP_HOST", "127.0.0.1"),
         port=int(_env("APP_PORT", "8000")),
         log_level=_env("APP_LOG_LEVEL", "info"),
