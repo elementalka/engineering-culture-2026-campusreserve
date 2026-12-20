@@ -65,6 +65,9 @@ docker run --rm -p 8000:8000 ghcr.io/elementalka/engineering-culture-2026-campus
 
 Перевірте `curl -fsS http://127.0.0.1:8000/health`. Відповідь містить статус `ok` і версію.
 
+CSV для звіту доступний через `GET /items/export?status=done` і
+`GET /reports/export.csv?status=done`. Невказаний статус означає всі записи.
+
 ## Тести
 
 ```bash
