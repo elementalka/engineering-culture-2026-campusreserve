@@ -9,7 +9,7 @@ from app.storage import storage
 
 def test_summary_requires_configured_key(monkeypatch):
     monkeypatch.setattr(summary, "settings", replace(summary.settings, internal_api_key=""))
-    assert TestClient(app).get("/summary").status_code == 401
+    assert TestClient(app).get("/summary").status_code == 503
 
 
 def test_summary_accepts_only_current_key(monkeypatch):
