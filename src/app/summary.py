@@ -18,6 +18,8 @@ template = Template(
 @router.get("/summary", response_class=PlainTextResponse)
 def summary(x_internal_key: str = Header(default="")) -> str:
     expected = settings.internal_api_key
-    if not expected or not compare_digest(x_internal_key.encode(), expected.encode()):
+    if not expected:
+        raise HTTPException(status_code=503, detail="Внутрішнє зведення не налаштовано")
+    if not compare_digest(x_internal_key.encode(), expected.encode()):
         raise HTTPException(status_code=401, detail="Потрібен дійсний ключ")
     return template.render(items=storage.list_all())
